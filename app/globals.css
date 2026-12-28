@@ -1,0 +1,19 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { @apply bg-bg text-muted antialiased; font-family: "Inter Variable", system-ui, sans-serif; }
+h1,h2,h3 { @apply text-ink font-bold tracking-tight; }
+h1 { font-size: clamp(2.5rem, 5.5vw, 5rem); line-height: 1.02; }
+h2 { font-size: clamp(2rem, 3.5vw, 3.25rem); line-height: 1.1; @apply mb-8; }
+h3 { @apply text-xl; }
+:focus-visible { @apply outline outline-2 outline-offset-2 outline-accent; }
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-10; }
+  .section { @apply wrap py-14 lg:py-24; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 font-semibold transition active:scale-95 disabled:opacity-50; }
+  .primary { @apply bg-accent text-surface hover:bg-ink; }
+  .ghost { @apply border border-ink/15 text-ink hover:border-accent; }
+  .card { @apply rounded-2xl border border-ink/10 bg-surface p-6; }
+  .tag { @apply rounded-md border border-ink/10 px-2.5 py-1 text-sm; }
+  .field { @apply mt-1 w-full rounded-lg border border-ink/20 bg-surface p-3 text-ink; }
+}
