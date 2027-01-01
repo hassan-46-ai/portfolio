@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import GitHubRepos from "@/components/GitHubRepos";
 import { ProjectGrid, Skills, Experience } from "@/components/Blocks";
 import { site } from "@/lib/data";
+import { whatsapp } from "@/lib/whatsapp";
 import { Suspense } from "react";
 const icons: Record<string, typeof Mail> = { GitHub: Github, LinkedIn: Linkedin, Email: Mail };
 const K = ({ children }: { children: string }) => <span className="font-semibold text-[#5FB0FF]">{children}</span>;
@@ -44,6 +45,7 @@ export default function Home() {
     <section className="section grid gap-8 border-t border-ink/10 lg:grid-cols-2"><h2>From idea to working app.</h2><div><p className="text-lg leading-8">I hold a B.Sc. in Computer Science and work with Flutter and Dart on mobile applications, with interests in API integration, software architecture, problem-solving and continuous learning.</p><Link className="btn ghost mt-6" href="/about">More about me</Link></div></section>
     <Skills />
     <Experience />
-    <section className="wrap pb-20"><div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-accent p-8 text-surface md:flex-row md:items-center md:p-14"><div><h2 className="!mb-3 !text-surface">Let’s work together.</h2><p>Have a role or a mobile project in mind? Send me a message.</p></div><Link className="btn bg-surface text-accent" href="/contact">Contact me</Link></div></section>
+    <section className="section"><h2>More on GitHub</h2><Suspense fallback={<p role="status">Loading repositories…</p>}><GitHubRepos /></Suspense></section>
+    <section className="wrap pb-20"><div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-accent p-8 text-surface md:flex-row md:items-center md:p-14"><div><h2 className="!mb-3 !text-surface">Let’s work together.</h2><p>Have a role or a mobile project in mind? Message me on WhatsApp.</p></div>{whatsapp && <a className="btn bg-surface text-accent" href={whatsapp}>Chat on WhatsApp</a>}</div></section>
   </>);
 }

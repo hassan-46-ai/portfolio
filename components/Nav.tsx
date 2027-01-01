@@ -2,8 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, type ReactNode } from "react";
+import { whatsapp } from "@/lib/whatsapp";
 import { Menu, X } from "lucide-react";
-const items = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"], ["/contact", "Contact"]];
+const items = [["/", "Home"], ["/about", "About"], ["/projects", "Projects"]];
 export default function Nav({ cv }: { cv: ReactNode }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -17,6 +18,7 @@ export default function Nav({ cv }: { cv: ReactNode }) {
             const active = href === "/" ? path === "/" : path.startsWith(href);
             return <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined} className={active ? "text-ink" : "hover:text-ink"}>{label}</Link>;
           })}
+          {whatsapp && <a href={whatsapp} className="hover:text-ink">WhatsApp</a>}
           {cv}
         </div>
       </nav>
